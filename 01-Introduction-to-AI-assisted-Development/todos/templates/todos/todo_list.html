@@ -1,0 +1,26 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<a href="{% url 'todo_create' %}" class="btn btn-primary">Create New TODO</a>
+<hr>
+{% for todo in todos %}
+<div class="todo-item {% if todo.is_resolved %}resolved{% endif %}">
+    <div>
+        <h3>{{ todo.title }}</h3>
+        {% if todo.due_date %}
+        <small>Due: {{ todo.due_date }}</small>
+        {% endif %}
+        <p>{{ todo.description|default:"" }}</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'todo_toggle_status' todo.pk %}" class="btn">
+            {% if todo.is_resolved %}Mark Unresolved{% else %}Mark Resolved{% endif %}
+        </a>
+        <a href="{% url 'todo_update' todo.pk %}" class="btn">Edit</a>
+        <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+{% empty %}
+<p>No TODOs found.</p>
+{% endfor %}
+{% endblock %}
